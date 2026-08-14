@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>MegaPrint Studio | קיר, קנבס, זכוכית, עץ — יצירת אמנות לבית שלך</title>
+<meta name="description" content="MegaPrint Studio — הופכים כל קיר, קנבס, זכוכית או עץ ליצירת אמנות. למשפחות, מעצבים, וכל מי שרוצה חלל שמספר סיפור.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,700;1,9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   MEGAPRINT STUDIO — B2C "בום" עיצוב
+   כיוון: אש/צבע חי, לא תעשייתי-קר. סטודיו אמנות בוגר, לא ילדותי.
+   ============================================================ */
+:root{
+  --ink:#1a1310;          /* רקע ראשי — חום-שחור עמוק */
+  --ink-2:#241a15;        /* רקע חלופי */
+  --paper:#faf4ea;        /* קרם חם */
+  --paper-dim:#e8ddc9;
+  --panel:#2b201a;        /* כרטיסים */
+  --panel-2:#342821;
+  --line:#453529;
+  --ember:#ff4d1c;        /* כתום-אש — accent ראשי */
+  --ember-soft:rgba(255,77,28,.14);
+  --ember-glow:0 0 40px rgba(255,77,28,.4);
+  --gold:#d4a017;         /* זהב עמום — accent משני */
+  --gold-soft:rgba(212,160,23,.14);
+  --plum:#8b3a6b;         /* סגול-יין — accent שלישי */
+  --plum-soft:rgba(139,58,107,.16);
+  --cream-text:#f5ede0;
+  --dim-text:#b8a695;
+  --faint-text:#6b5a4a;
+
+  --f-disp:'Fraunces',serif;
+  --f-body:'Inter',sans-serif;
+
+  --tr:.4s cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--cream-text);font-family:var(--f-body);overflow-x:hidden;line-height:1.6}
+::-webkit-scrollbar{width:7px}
+::-webkit-scrollbar-track{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:var(--ember);border-radius:99px}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+section{padding:110px 0;position:relative;z-index:1}
+
+/* grain texture overlay for warmth */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:1000;opacity:.035;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============ NAV ============ */
+.nav{position:fixed;top:0;left:0;right:0;z-index:900;padding:20px 0;background:linear-gradient(180deg,rgba(26,19,16,.92),transparent);transition:var(--tr)}
+.nav.scrolled{background:rgba(26,19,16,.94);backdrop-filter:blur(14px);padding:14px 0;border-bottom:1px solid var(--line)}
+.nav-i{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+.nav-links a{padding:9px 16px;border-radius:99px;font-size:.86rem;font-weight:600;color:var(--dim-text);transition:var(--tr)}
+.nav-links a:hover{color:var(--paper);background:rgba(255,255,255,.05)}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border-radius:99px;background:var(--ember);color:var(--paper);font-size:.86rem;font-weight:700;transition:var(--tr)}
+.nav-cta:hover{transform:translateY(-2px) scale(1.03);box-shadow:var(--ember-glow)}
+.hbg{display:none;flex-direction:column;gap:5px;padding:6px}
+.hbg span{display:block;width:22px;height:2px;background:var(--ember);border-radius:2px}
+
+/* ============ HERO — video, bold display type ============ */
+.hero{min-height:100vh;display:flex;align-items:flex-end;position:relative;overflow:hidden;padding-bottom:90px}
+.hero-video-bg{position:absolute;inset:0;z-index:0}
+.hero-video-bg video{width:100%;height:100%;object-fit:cover}
+.hero-video-bg::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(26,19,16,.35) 0%,rgba(26,19,16,.55) 55%,rgba(26,19,16,.96) 100%);
+}
+.hero-content{position:relative;z-index:2;width:100%}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;padding:7px 18px;border-radius:99px;background:rgba(255,77,28,.16);border:1px solid rgba(255,77,28,.35);margin-bottom:28px}
+.hero-eyebrow span{font-size:.78rem;font-weight:700;letter-spacing:.06em;color:#ff9b74}
+.hero-t{
+  font-family:var(--f-disp);font-weight:900;font-size:clamp(2.6rem,7vw,6.2rem);line-height:.98;letter-spacing:-.02em;
+  color:var(--paper);margin-bottom:28px;max-width:1000px;
+}
+.hero-t .paint-word{
+  font-style:italic;font-weight:700;
+  background:linear-gradient(90deg,var(--ember) 0%,var(--gold) 45%,var(--ember) 100%);
+  background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:paintshift 6s ease-in-out infinite;
+}
+@keyframes paintshift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero-s{font-size:1.15rem;color:var(--dim-text);max-width:560px;margin-bottom:42px;line-height:1.7}
+.hero-acts{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px}
+.btn-p{
+  display:inline-flex;align-items:center;gap:9px;padding:17px 34px;border-radius:99px;
+  background:var(--ember);color:var(--paper);font-size:1rem;font-weight:700;transition:var(--tr);
+}
+.btn-p:hover{transform:translateY(-3px) scale(1.02);box-shadow:var(--ember-glow)}
+.btn-g{
+  display:inline-flex;align-items:center;gap:9px;padding:16px 32px;border-radius:99px;
+  border:1.5px solid rgba(250,244,234,.3);color:var(--paper);font-size:1rem;font-weight:600;transition:var(--tr);
+}
+.btn-g:hover{border-color:var(--paper);background:rgba(255,255,255,.06)}
+.hero-stats{display:flex;gap:44px;flex-wrap:wrap}
+.hstat-v{font-family:var(--f-disp);font-size:2.1rem;font-weight:900;color:var(--paper);display:block;line-height:1}
+.hstat-l{font-size:.75rem;color:var(--dim-text);margin-top:6px;font-weight:600}
+
+/* ============ SECTION HEADERS ============ */
+.sh{margin-bottom:64px;max-width:720px}
+.sh.center{text-align:center;margin-left:auto;margin-right:auto}
+.sey{display:inline-flex;align-items:center;gap:10px;font-size:.82rem;font-weight:700;letter-spacing:.04em;color:var(--ember);margin-bottom:18px}
+.sey::before{content:'';width:28px;height:2px;background:var(--ember);border-radius:2px}
+.sh.center .sey{justify-content:center}
+.st{font-family:var(--f-disp);font-size:clamp(2rem,4.2vw,3.4rem);font-weight:900;color:var(--paper);line-height:1.08;letter-spacing:-.015em}
+.st em{font-style:italic;font-weight:700;color:var(--ember)}
+.sd{margin-top:18px;font-size:1.05rem;color:var(--dim-text);line-height:1.7}
+
+/* ============ MATERIALS (5 materials, bold cards) ============ */
+.materials{background:var(--ink-2)}
+.mat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.mat-card{
+  position:relative;border-radius:24px;overflow:hidden;aspect-ratio:3/4;cursor:pointer;
+  background:var(--panel);transition:var(--tr);
+}
+.mat-card:hover{transform:translateY(-8px)}
+.mat-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.mat-card:hover img{transform:scale(1.08)}
+.mat-ov{position:absolute;inset:0;background:linear-gradient(0deg,rgba(26,19,16,.95) 0%,rgba(26,19,16,.1) 60%,transparent 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:26px}
+.mat-n{font-family:var(--f-disp);font-size:1.5rem;font-weight:900;color:var(--paper)}
+.mat-d{font-size:.82rem;color:var(--dim-text);margin-top:6px}
+.mat-tag{position:absolute;top:18px;right:18px;padding:5px 13px;border-radius:99px;background:rgba(26,19,16,.75);backdrop-filter:blur(6px);font-size:.72rem;font-weight:700;color:var(--ember)}
+
+/* ============ GALLERY — tabs by category ============ */
+.gtabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:54px}
+.gtab{
+  padding:12px 22px;border-radius:99px;border:1.5px solid var(--line);background:var(--panel);
+  color:var(--dim-text);font-size:.88rem;font-weight:700;cursor:pointer;transition:var(--tr);
+}
+.gtab:hover{border-color:var(--ember);color:var(--paper)}
+.gtab.ac{background:var(--ember);border-color:var(--ember);color:var(--paper)}
+.gpanel{display:none}
+.gpanel.ac{display:block}
+.g-masonry{columns:3;column-gap:18px}
+@media(max-width:900px){.g-masonry{columns:2}}
+@media(max-width:560px){.g-masonry{columns:1}}
+.g-item{break-inside:avoid;margin-bottom:18px;border-radius:18px;overflow:hidden;position:relative;background:var(--panel);cursor:pointer}
+.g-item img,.g-item video{width:100%;display:block;transition:transform .5s ease}
+.g-item:hover img,.g-item:hover video{transform:scale(1.04)}
+.g-item-cap{position:absolute;bottom:0;left:0;right:0;padding:16px;background:linear-gradient(0deg,rgba(26,19,16,.9),transparent);opacity:0;transition:var(--tr)}
+.g-item:hover .g-item-cap{opacity:1}
+.g-item-cap span{font-size:.82rem;font-weight:700;color:var(--paper)}
+.g-empty{padding:60px 30px;text-align:center;border:2px dashed var(--line);border-radius:18px;color:var(--faint-text);font-size:.9rem}
+
+/* ============ PROCESS ============ */
+.process{background:var(--ink-2)}
+.proc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px}
+.proc-step{position:relative;padding-top:20px}
+.proc-num{font-family:var(--f-disp);font-size:3.5rem;font-weight:900;color:transparent;-webkit-text-stroke:1.5px var(--ember);opacity:.5;line-height:1;margin-bottom:16px}
+.proc-t{font-size:1.15rem;font-weight:800;color:var(--paper);margin-bottom:10px}
+.proc-d{font-size:.9rem;color:var(--dim-text);line-height:1.65}
+
+/* ============ CONTACT / FORM ============ */
+.contact-g{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.ci-t{font-family:var(--f-disp);font-size:clamp(1.7rem,3vw,2.4rem);font-weight:900;color:var(--paper);line-height:1.15;margin-bottom:20px}
+.ci-t em{font-style:italic;color:var(--ember)}
+.ci-d{font-size:1rem;color:var(--dim-text);line-height:1.75;margin-bottom:34px}
+.perks{display:flex;flex-direction:column;gap:16px}
+.perk{display:flex;align-items:center;gap:14px}
+.perk-i{width:38px;height:38px;border-radius:50%;background:var(--ember-soft);border:1px solid rgba(255,77,28,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--ember);font-weight:700}
+.perk-t{font-size:.95rem;color:var(--cream-text)}
+.cform{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:40px}
+.fm-t{font-family:var(--f-disp);font-size:1.3rem;font-weight:900;color:var(--paper);margin-bottom:28px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg2{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+.fg2 label{font-size:.75rem;font-weight:700;color:var(--dim-text);letter-spacing:.03em;text-transform:uppercase}
+.fc2{
+  padding:13px 16px;border-radius:12px;background:var(--ink);border:1px solid var(--line);color:var(--paper);
+  font-size:.92rem;font-family:var(--f-body);transition:var(--tr);outline:none;width:100%;
+}
+.fc2::placeholder{color:var(--faint-text)}
+.fc2:focus{border-color:var(--ember);box-shadow:0 0 0 3px var(--ember-soft)}
+.mat-select{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.mat-opt{padding:11px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--ink);text-align:center;font-size:.78rem;font-weight:600;color:var(--dim-text);cursor:pointer;transition:var(--tr)}
+.mat-opt:hover{border-color:var(--ember);color:var(--paper)}
+.mat-opt.ac{border-color:var(--ember);background:var(--ember-soft);color:var(--ember)}
+.file-drop{
+  border:2px dashed var(--line);border-radius:14px;padding:24px;text-align:center;cursor:pointer;
+  transition:var(--tr);margin-top:6px;
+}
+.file-drop:hover{border-color:var(--ember);background:var(--ember-soft)}
+.file-drop-t{font-size:.85rem;font-weight:600;color:var(--dim-text)}
+.file-drop-s{font-size:.72rem;color:var(--faint-text);margin-top:4px}
+.file-drop.has-file{border-color:var(--ember);border-style:solid}
+.ffoot{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn-wa{
+  flex:1;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:16px 20px;
+  border-radius:99px;background:#25D366;color:#fff;font-size:.92rem;font-weight:700;transition:var(--tr);
+}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(37,211,102,.4)}
+
+/* ============ FOOTER ============ */
+footer{background:var(--ink);border-top:1px solid var(--line);padding:64px 0 32px}
+.ft-g{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.ft-bn{font-family:var(--f-disp);font-size:1.3rem;font-weight:900;color:var(--paper);margin-bottom:10px}
+.ft-bd{font-size:.85rem;color:var(--dim-text);line-height:1.7}
+.ft-ct{font-size:.72rem;font-weight:700;color:var(--faint-text);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.ft-lk{list-style:none;display:flex;flex-direction:column;gap:11px}
+.ft-lk a{font-size:.85rem;color:var(--dim-text);transition:var(--tr-fast)}
+.ft-lk a:hover{color:var(--ember)}
+.ft-bot{border-top:1px solid var(--line);padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.ft-cp{font-size:.75rem;color:var(--faint-text)}
+
+/* ============ WHATSAPP FLOAT ============ */
+.wa-float{position:fixed;bottom:26px;right:26px;z-index:1000}
+
+/* ============ SEND WALL PHOTO — floating CTA, separate from main form ============ */
+.wall-photo-cta{position:fixed;top:100px;left:26px;z-index:850}
+.wall-photo-btn{
+  display:flex;align-items:center;gap:10px;padding:13px 22px 13px 16px;border-radius:99px;
+  background:var(--ember);color:var(--paper);font-size:.85rem;font-weight:700;
+  box-shadow:0 8px 26px rgba(255,77,28,.4);transition:var(--tr);
+}
+.wall-photo-btn:hover{transform:translateY(-3px);box-shadow:0 12px 34px rgba(255,77,28,.55)}
+.wall-photo-btn .wp-ic{width:22px;height:22px;flex-shrink:0}
+@media(max-width:768px){.wall-photo-cta{top:auto;bottom:100px;left:26px}.wall-photo-btn span.wp-txt{display:none}.wall-photo-btn{padding:14px}}
+
+.wp-modal{position:fixed;inset:0;z-index:2000;background:rgba(26,19,16,.92);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:24px}
+.wp-modal.op{display:flex}
+.wp-box{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:42px;max-width:460px;width:100%;text-align:center}
+.wp-box h3{font-family:var(--f-disp);font-size:1.5rem;font-weight:900;color:var(--paper);margin-bottom:10px}
+.wp-box p{font-size:.9rem;color:var(--dim-text);line-height:1.6;margin-bottom:26px}
+.wp-drop{border:2px dashed var(--line);border-radius:16px;padding:36px 20px;cursor:pointer;transition:var(--tr);margin-bottom:20px}
+.wp-drop:hover{border-color:var(--ember);background:var(--ember-soft)}
+.wp-drop.has-file{border-color:var(--ember);border-style:solid}
+.wp-drop-t{font-size:.9rem;font-weight:700;color:var(--cream-text)}
+.wp-drop-s{font-size:.78rem;color:var(--faint-text);margin-top:6px}
+.wp-phone{padding:13px 16px;border-radius:12px;background:var(--ink);border:1px solid var(--line);color:var(--paper);font-size:.9rem;width:100%;margin-bottom:16px;outline:none}
+.wp-phone:focus{border-color:var(--ember)}
+.wp-send{width:100%;padding:15px;border-radius:99px;background:#25D366;color:#fff;font-weight:700;font-size:.92rem;transition:var(--tr)}
+.wp-send:hover{transform:translateY(-2px)}
+.wp-close{margin-top:16px;font-size:.8rem;color:var(--faint-text);cursor:pointer}
+.wp-close:hover{color:var(--dim-text)}
+.wa-btn{
+  width:64px;height:64px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 30px rgba(37,211,102,.5);transition:var(--tr);cursor:pointer;
+}
+.wa-btn:hover{transform:scale(1.08)}
+
+/* ============ TOAST ============ */
+#tc{position:fixed;bottom:100px;left:26px;z-index:1100;display:flex;flex-direction:column;gap:10px;max-width:320px}
+.toast{padding:14px 18px;background:var(--panel);border:1px solid var(--line);border-right:3px solid var(--ember);border-radius:12px;animation:ti .4s ease forwards;box-shadow:0 10px 34px rgba(0,0,0,.4)}
+.toast.fo{animation:to .4s ease forwards}
+.t-tt{font-size:.82rem;font-weight:700;color:var(--paper)}
+.t-ms{font-size:.75rem;color:var(--dim-text);margin-top:2px}
+@keyframes ti{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes to{from{opacity:1}to{opacity:0;transform:translateX(-28px)}}
+
+/* ============ REVEAL ============ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal.v{opacity:1;transform:none}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:900px){.contact-g{grid-template-columns:1fr}.nav-links{display:none}.hbg{display:flex}}
+@media(max-width:600px){.frow{grid-template-columns:1fr}.hero-stats{gap:24px}.ft-g{grid-template-columns:1fr 1fr}.mat-select{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="navbar">
+  <div class="wrap nav-i">
+    <ul class="nav-links">
+      <li><a href="#gallery">גלריה</a></li>
+      <li><a href="#materials">חומרים</a></li>
+      <li><a href="#process">איך זה עובד</a></li>
+      <li><a href="#contact">יצירת קשר</a></li>
+    </ul>
+    <div style="display:flex;gap:12px;align-items:center">
+      <a href="#contact" class="nav-cta">בואו נתחיל →</a>
+      <button class="hbg" aria-label="תפריט"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- SEND WALL PHOTO — floating CTA, separate flow from main contact form -->
+<div class="wall-photo-cta">
+  <button class="wall-photo-btn" onclick="openWPModal()">
+    <svg class="wp-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+    <span class="wp-txt">שלחו לנו תמונת קיר →</span>
+  </button>
+</div>
+
+<div class="wp-modal" id="wpModal">
+  <div class="wp-box">
+    <h3>צפו בקיר הריק שלכם הופך ליצירה</h3>
+    <p>שלחו תמונה של הקיר שאתם רוצים להדפיס — נחזור אליכם עם רעיון ראשוני, בלי התחייבות.</p>
+    <label class="wp-drop" id="wpDrop" for="wpFile">
+      <div class="wp-drop-t">לחצו להעלאת תמונת הקיר</div>
+      <div class="wp-drop-s">JPG, PNG — עדיף עם תאורה טובה ומהמרחק המלא של הקיר</div>
+      <input type="file" id="wpFile" style="display:none" accept="image/*" onchange="wpFileSelected(this)">
+    </label>
+    <input type="tel" class="wp-phone" id="wpPhone" placeholder="הטלפון שלכם">
+    <button class="wp-send" onclick="sendWallPhoto()">שלחו ב-WhatsApp →</button>
+    <div class="wp-close" onclick="closeWPModal()">סגירה</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-video-bg">
+    <video autoplay muted loop playsinline poster="media/gallery/hero-poster.jpg">
+      <source src="media/video/hero-machine.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="wrap hero-content">
+    <div class="hero-eyebrow"><span>MegaPrint Studio · הדפסת אמנות בקנה מידה אמיתי</span></div>
+    <h1 class="hero-t">כל קיר יכול<br>להיות <span class="paint-word">יצירת אמנות</span></h1>
+    <p class="hero-s">מהסלון שלכם ועד לסטודיו של המעצב — אנחנו מדפיסים ישירות על קיר, קנבס, זכוכית ועץ, בצבע שלא דוהה ובפרטים שרואים מקרוב.</p>
+    <div class="hero-acts">
+      <a href="#contact" class="btn-p">בואו נתחיל את הפרויקט →</a>
+      <a href="#gallery" class="btn-g">לגלריית העבודות</a>
+    </div>
+    <div class="hero-stats">
+      <div><span class="hstat-v">2880</span><span class="hstat-l">DPI רזולוציית הדפסה</span></div>
+      <div><span class="hstat-v">5</span><span class="hstat-l">חומרים — קיר, קנבס, זכוכית, עץ, גבס</span></div>
+      <div><span class="hstat-v">100%</span><span class="hstat-l">עבודה אמיתית, לא הדמיה</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MATERIALS -->
+<section class="materials" id="materials">
+  <div class="wrap">
+    <div class="sh center reveal">
+      <div class="sey">חמישה חומרים</div>
+      <h2 class="st">כל משטח <em>הופך לקנבס</em></h2>
+      <p class="sd">בין אם זה קיר סלון, לוח עץ בסטודיו, או פאנל זכוכית בכניסה — יש לנו את הטכניקה בשביל זה</p>
+    </div>
+    <div class="mat-grid">
+      <div class="mat-card reveal" onclick="document.getElementById('gallery').scrollIntoView();gTab(4,document.querySelectorAll('.gtab')[4])">
+        <img src="media/gallery/living-room/living-01.jpg" alt="הדפסה על קיר">
+        <div class="mat-tag">הכי פופולרי</div>
+        <div class="mat-ov"><div class="mat-n">קיר</div><div class="mat-d">מכל חדר, לובי או חלל מסחרי</div></div>
+      </div>
+      <div class="mat-card reveal" onclick="document.getElementById('gallery').scrollIntoView();gTab(0,document.querySelectorAll('.gtab')[0])">
+        <img src="media/gallery/canvas/canvas-01.jpg" alt="הדפסה על קנבס">
+        <div class="mat-ov"><div class="mat-n">קנבס</div><div class="mat-d">טקסטורת שמן תלת-ממדית</div></div>
+      </div>
+      <div class="mat-card reveal" onclick="document.getElementById('gallery').scrollIntoView();gTab(1,document.querySelectorAll('.gtab')[1])">
+        <img src="media/gallery/wood/wood-01.jpg" alt="הדפסה על עץ">
+        <div class="mat-ov"><div class="mat-n">עץ</div><div class="mat-d">חיבור בין דוגמת העץ לעיצוב</div></div>
+      </div>
+      <div class="mat-card reveal" onclick="document.getElementById('gallery').scrollIntoView();gTab(2,document.querySelectorAll('.gtab')[2])">
+        <img src="media/gallery/glass/glass-01.jpg" alt="הדפסה על זכוכית">
+        <div class="mat-ov"><div class="mat-n">זכוכית</div><div class="mat-d">שקיפות ואור בשילוב צבע</div></div>
+      </div>
+      <div class="mat-card reveal" onclick="document.getElementById('gallery').scrollIntoView();gTab(5,document.querySelectorAll('.gtab')[5])">
+        <img src="media/gallery/events/event-01.jpg" alt="קיר גבס">
+        <div class="mat-ov"><div class="mat-n">גבס</div><div class="mat-d">לתפאורות, אירועים וחללי מסחר</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sh center reveal">
+      <div class="sey">גלריית עבודות</div>
+      <h2 class="st">לא הדמיה. <em>עבודות אמיתיות</em></h2>
+      <p class="sd">כל תמונה כאן היא פרויקט שבוצע בפועל — כולל וידאו של המכונה עצמה בפעולה</p>
+    </div>
+    <div class="gtabs reveal">
+      <button class="gtab ac" onclick="gTab(0,this)">קנבס</button>
+      <button class="gtab" onclick="gTab(1,this)">עץ</button>
+      <button class="gtab" onclick="gTab(2,this)">זכוכית</button>
+      <button class="gtab" onclick="gTab(3,this)">טקסטורה קרובה</button>
+      <button class="gtab" onclick="gTab(4,this)">קירות בבית</button>
+      <button class="gtab" onclick="gTab(5,this)">תפאורות ואירועים</button>
+      <button class="gtab" onclick="gTab(6,this)">קיר ילדים</button>
+      <button class="gtab" onclick="gTab(7,this)">המכונה בפעולה</button>
+    </div>
+
+    <div class="gpanel ac" id="gp0">
+      <div class="g-masonry">
+        <div class="g-item"><img src="media/gallery/canvas/canvas-01.jpg" loading="lazy"><div class="g-item-cap"><span>קנבס — פרחים בטקסטורת שמן</span></div></div>
+        <div class="g-item"><img src="media/gallery/canvas/canvas-02.jpg" loading="lazy"><div class="g-item-cap"><span>קנבס — תקריב פרטים</span></div></div>
+      </div>
+    </div>
+    <div class="gpanel" id="gp1">
+      <div class="g-masonry">
+        <div class="g-item"><img src="media/gallery/wood/wood-01.jpg" loading="lazy"><div class="g-item-cap"><span>הדפסה על עץ</span></div></div>
+      </div>
+    </div>
+    <div class="gpanel" id="gp2">
+      <div class="g-masonry">
+        <div class="g-item"><img src="media/gallery/glass/glass-01.jpg" loading="lazy"><div class="g-item-cap"><span>הדפסה על זכוכית</span></div></div>
+      </div>
+    </div>
+    <div class="gpanel" id="gp3">
+      <div class="g-masonry" id="gp3-content"></div>
+    </div>
+    <div class="gpanel" id="gp4">
+      <div class="g-masonry">
+        <div class="g-item"><img src="media/gallery/living-room/living-01.jpg" loading="lazy"><div class="g-item-cap"><span>קיר סלון — פרויקט אמיתי</span></div></div>
+        <div class="g-item"><img src="media/gallery/living-room/living-02.jpg" loading="lazy"><div class="g-item-cap"><span>קיר בית — פרויקט אמיתי</span></div></div>
+        <div class="g-item"><img src="media/gallery/living-room/living-03.jpg" loading="lazy"><div class="g-item-cap"><span>סלון עם קיר מודפס</span></div></div>
+      </div>
+    </div>
+    <div class="gpanel" id="gp5">
+      <div class="g-masonry">
+        <div class="g-item"><img src="media/gallery/events/event-01.jpg" loading="lazy"><div class="g-item-cap"><span>תפאורת אירוע — כנפי פרפר</span></div></div>
+        <div class="g-item"><img src="media/gallery/events/event-02.jpg" loading="lazy"><div class="g-item-cap"><span>תפאורת במה — פסטיבל</span></div></div>
+      </div>
+    </div>
+    <div class="gpanel" id="gp6">
+      <div class="g-empty">גלריית "קיר ילדים" בבנייה — עבודות בקרוב</div>
+    </div>
+    <div class="gpanel" id="gp7">
+      <div class="g-masonry" id="gp7-content"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="sh center reveal">
+      <div class="sey">איך זה עובד</div>
+      <h2 class="st">מהרעיון <em>לקיר גמור</em></h2>
+    </div>
+    <div class="proc-grid">
+      <div class="proc-step reveal"><div class="proc-num">01</div><div class="proc-t">שולחים לנו תמונה או רעיון</div><div class="proc-d">תמונה שאהבתם, קובץ עיצוב מהמעצב, או פשוט תיאור של מה שאתם רוצים לראות על הקיר.</div></div>
+      <div class="proc-step reveal"><div class="proc-num">02</div><div class="proc-t">מודדים את השטח</div><div class="proc-d">אתם שולחים מידות, או שאנחנו מגיעים למדוד — כדי שההדפסה תתאים בדיוק לחלל.</div></div>
+      <div class="proc-step reveal"><div class="proc-num">03</div><div class="proc-t">מדפיסים ישירות במקום</div><div class="proc-d">המכונה מגיעה אליכם ומדפיסה ישירות על הקיר, הקנבס, העץ או הזכוכית — בלי צורך להזיז ריהוט.</div></div>
+      <div class="proc-step reveal"><div class="proc-num">04</div><div class="proc-t">יבש למגע תוך דקות</div><div class="proc-d">טכנולוגיית UV curing מייבשת את הצבע באופן מיידי — אפשר לגעת ולהתקרב תוך זמן קצר.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-g">
+      <div class="reveal">
+        <h2 class="ci-t">בואו נהפוך<br>את החלל שלכם <em>ליצירה</em></h2>
+        <p class="ci-d">בין אם אתם משפחה שרוצה קיר אחד מיוחד, או מעצב עם פרויקט שלם — נשמח לשמוע מה אתם מדמיינים.</p>
+        <div class="perks">
+          <div class="perk"><div class="perk-i">✓</div><div class="perk-t">מענה תוך יום עסקים אחד</div></div>
+          <div class="perk"><div class="perk-i">✓</div><div class="perk-t">אפשר להעלות תמונת החלל או קובץ עיצוב</div></div>
+          <div class="perk"><div class="perk-i">✓</div><div class="perk-t">הצעת מחיר ראשונית ללא התחייבות</div></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="cform">
+          <div class="fm-t">ספרו לנו על הפרויקט</div>
+          <div class="frow">
+            <div class="fg2"><label>שם מלא *</label><input type="text" class="fc2" id="fn" placeholder="ישראל ישראלי"></div>
+            <div class="fg2"><label>טלפון *</label><input type="tel" class="fc2" id="fp" placeholder="050-1234567"></div>
+          </div>
+          <div class="fg2">
+            <label>איזה חומר מעניין אתכם?</label>
+            <div class="mat-select" id="matSelect">
+              <div class="mat-opt ac" onclick="selMat(this,'קיר')">קיר</div>
+              <div class="mat-opt" onclick="selMat(this,'קנבס')">קנבס</div>
+              <div class="mat-opt" onclick="selMat(this,'עץ')">עץ</div>
+              <div class="mat-opt" onclick="selMat(this,'זכוכית')">זכוכית</div>
+              <div class="mat-opt" onclick="selMat(this,'גבס')">גבס</div>
+              <div class="mat-opt" onclick="selMat(this,'לא בטוח')">לא בטוח</div>
+            </div>
+          </div>
+          <div class="frow">
+            <div class="fg2"><label>רוחב (מטר)</label><input type="number" class="fc2" id="fw" placeholder="3.0" min="0.2" max="50" step="0.1"></div>
+            <div class="fg2"><label>גובה (מטר)</label><input type="number" class="fc2" id="fh" placeholder="2.5" min="0.2" max="20" step="0.1"></div>
+          </div>
+          <div class="fg2">
+            <label>הערות</label>
+            <textarea class="fc2" id="fno" placeholder="ספרו לנו על הרעיון, הסגנון, או כל פרט שיעזור..." rows="3"></textarea>
+          </div>
+          <div class="fg2">
+            <label>תמונה של החלל או קובץ עיצוב (אופציונלי)</label>
+            <label class="file-drop" id="fileDrop" for="fileUp">
+              <div class="file-drop-t">לחצו להעלאת קובץ</div>
+              <div class="file-drop-s">תמונת החדר, סקיצה, או קובץ מהמעצב</div>
+              <input type="file" id="fileUp" style="display:none" accept="image/*,.pdf,.ai,.psd" onchange="fileSelected(this)">
+            </label>
+          </div>
+          <div class="ffoot">
+            <button class="btn-wa" onclick="sendWA()">שלחו ב-WhatsApp →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="ft-g">
+      <div>
+        <div class="ft-bn">MEGAPRINT STUDIO</div>
+        <div class="ft-bd">הדפסה ישירה על קיר, קנבס, זכוכית ועץ — לבתים פרטיים, מעצבים ובעלי מקצוע. כל חלל יכול להיות יצירת אמנות.</div>
+      </div>
+      <div><div class="ft-ct">חומרים</div><ul class="ft-lk"><li><a href="#gallery">קיר</a></li><li><a href="#gallery">קנבס</a></li><li><a href="#gallery">עץ</a></li><li><a href="#gallery">זכוכית</a></li></ul></div>
+      <div><div class="ft-ct">חברה</div><ul class="ft-lk"><li><a href="#gallery">גלריה</a></li><li><a href="#process">איך זה עובד</a></li><li><a href="#contact">יצירת קשר</a></li></ul></div>
+      <div><div class="ft-ct">יצירת קשר</div><ul class="ft-lk"><li><a href="mailto:megaprinteilat@gmail.com">megaprinteilat@gmail.com</a></li><li><a href="tel:+972546575111">054-657-5111</a></li></ul></div>
+    </div>
+    <div class="ft-bot">
+      <div class="ft-cp">© 2026 MegaPrint Studio. כל הזכויות שמורות.</div>
+    </div>
+  </div>
+</footer>
+
+<div class="wa-float">
+  <a href="https://wa.me/972546575111" target="_blank" class="wa-btn" aria-label="WhatsApp">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<div id="tc"></div>
+
+<script>
+const WA_NUM = '972546575111';
+const LEAD_WEBHOOK_URL = 'https://hook.eu1.make.com/ivn6lbqbipsn6ife8hirsjlfpemgbdsh';
+
+/* Extra gallery content: texture close-ups + machine-in-action */
+const TEXTURE_ITEMS = [
+  {type:'video', src:'media/video/machine-tiger.mp4'},
+];
+const MACHINE_ITEMS = [
+  {type:'video', src:'media/video/hero-machine.mp4', cap:'ראש הדפסה בפעולה — UV curing'},
+  {type:'video', src:'media/video/machine-fullshot.mp4', cap:'המכונה בחלל תערוכה מלא'},
+  {type:'video', src:'media/video/machine-abstract.mp4', cap:'הדפסה על קיר — אמנות מופשטת'},
+];
+
+function buildExtraGalleries(){
+  const gp3 = document.getElementById('gp3-content');
+  gp3.innerHTML = TEXTURE_ITEMS.map(it => `
+    <div class="g-item"><video src="${it.src}" muted loop playsinline onmouseenter="this.play()" onmouseleave="this.pause()"></video></div>
+  `).join('');
+  const gp7 = document.getElementById('gp7-content');
+  gp7.innerHTML = MACHINE_ITEMS.map(it => `
+    <div class="g-item"><video src="${it.src}" muted loop playsinline onmouseenter="this.play()" onmouseleave="this.pause()"></video><div class="g-item-cap"><span>${it.cap}</span></div></div>
+  `).join('');
+}
+
+function gTab(i, btn){
+  document.querySelectorAll('.gpanel').forEach((p,j)=>p.classList.toggle('ac', j===i));
+  document.querySelectorAll('.gtab').forEach((b,j)=>b.classList.toggle('ac', j===i));
+}
+
+let curMat = 'קיר';
+function selMat(el, m){
+  document.querySelectorAll('.mat-opt').forEach(o=>o.classList.remove('ac'));
+  el.classList.add('ac'); curMat = m;
+}
+
+let uploadedFileName = '';
+function fileSelected(inp){
+  if(inp.files && inp.files[0]){
+    uploadedFileName = inp.files[0].name;
+    const drop = document.getElementById('fileDrop');
+    drop.classList.add('has-file');
+    drop.querySelector('.file-drop-t').textContent = '✓ ' + uploadedFileName;
+    drop.querySelector('.file-drop-s').textContent = 'לחצו כדי להחליף';
+  }
+}
+
+function sendLeadToWebhook(data){
+  fetch(LEAD_WEBHOOK_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)}).catch(()=>{});
+}
+
+function buildMsg(){
+  const n=document.getElementById('fn')?.value.trim()||'';
+  const p=document.getElementById('fp')?.value.trim()||'';
+  const w=document.getElementById('fw')?.value||'';
+  const h=document.getElementById('fh')?.value||'';
+  const no=document.getElementById('fno')?.value.trim()||'';
+  const ar=(w&&h)?`${w}×${h}=${(parseFloat(w)*parseFloat(h)).toFixed(1)}מ"ר`:'לא צוין';
+  return `🎨 *ליד חדש — MegaPrint Studio*\n\n👤 שם: ${n||'לא מולא'}\n📱 טלפון: ${p||'לא מולא'}\n🧱 חומר: ${curMat}\n📐 מידות: ${ar}${no?'\n📝 הערות: '+no:''}${uploadedFileName?'\n📎 קובץ מצורף: '+uploadedFileName:''}`;
+}
+
+function sendWA(){
+  const n=document.getElementById('fn')?.value.trim();
+  const p=document.getElementById('fp')?.value.trim();
+  if(!n||!p){ toast('שדות חסרים','אנא מלאו שם וטלפון'); return; }
+  const w=document.getElementById('fw')?.value||'';
+  const h=document.getElementById('fh')?.value||'';
+  const no=document.getElementById('fno')?.value.trim()||'';
+  sendLeadToWebhook({name:n, phone:p, material:curMat, width:w, height:h, notes:no, hasFile: !!uploadedFileName, source:'b2c-website-form'});
+  window.open(`https://wa.me/${WA_NUM}?text=${encodeURIComponent(buildMsg())}`,'_blank');
+  toast('נפתח WhatsApp!','ההודעה מוכנה עם כל הפרטים');
+}
+
+/* ===== SEND WALL PHOTO — separate flow, additive only ===== */
+let wpFileName = '';
+function openWPModal(){ document.getElementById('wpModal').classList.add('op'); }
+function closeWPModal(){ document.getElementById('wpModal').classList.remove('op'); }
+function wpFileSelected(inp){
+  if(inp.files && inp.files[0]){
+    wpFileName = inp.files[0].name;
+    const drop = document.getElementById('wpDrop');
+    drop.classList.add('has-file');
+    drop.querySelector('.wp-drop-t').textContent = '✓ ' + wpFileName;
+    drop.querySelector('.wp-drop-s').textContent = 'לחצו כדי להחליף';
+  }
+}
+function sendWallPhoto(){
+  const ph = document.getElementById('wpPhone')?.value.trim();
+  if(!ph){ toast('חסר טלפון','אנא הזינו מספר טלפון'); return; }
+  sendLeadToWebhook({phone:ph, hasWallPhoto: !!wpFileName, fileName: wpFileName, source:'b2c-wall-photo-cta'});
+  const msg = `📸 *תמונת קיר — MegaPrint Studio*\n\n📱 טלפון: ${ph}${wpFileName?'\n📎 קובץ: '+wpFileName:''}\n\n(נא לצרף את תמונת הקיר להודעה הבאה)`;
+  window.open(`https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`,'_blank');
+  toast('נפתח WhatsApp!','שלחו את תמונת הקיר בהודעה');
+  closeWPModal();
+}
+
+function toast(t,m){
+  const c=document.getElementById('tc');
+  const el=document.createElement('div'); el.className='toast';
+  el.innerHTML=`<div class="t-tt">${t}</div><div class="t-ms">${m}</div>`;
+  c.appendChild(el);
+  setTimeout(()=>{el.classList.add('fo'); setTimeout(()=>el.remove(),400);},4500);
+}
+
+function setupReveal(){
+  const obs = new IntersectionObserver(en=>{
+    en.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('v'); obs.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  buildExtraGalleries();
+  setupReveal();
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+  });
+});
+</script>
+</body>
+</html>
